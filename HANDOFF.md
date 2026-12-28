@@ -65,7 +65,7 @@ Pop-Location
 
 - [投稿总则](https://info.arxiv.org/help/submit/index.html)和[学术审核与生成式 AI 披露](https://info.arxiv.org/help/moderation/index.html)要求实质性的学术贡献。此处采用英文稿，暂考虑 [cs.AI 或 math.OC](https://arxiv.org/category_taxonomy)，依最终贡献选主类。arXiv 审核不等同于同行评审。Lean 属项目要求。
 - [作者及元数据](https://info.arxiv.org/help/prep.html)须由作者确认真实署名、顺序、单位、授权和所有作者同意，替换工作稿署名，摘要不超过 1920 字符。保留重大 AI 使用披露，若 DeepSeek 参与也请如实补充。AI 不列作者。作者本人核对全文、注册、[背书](https://info.arxiv.org/help/endorsement.html)及[许可证](https://info.arxiv.org/help/license/index.html)。
-- 按 [TeX 规则](https://info.arxiv.org/help/submit_tex.html)从干净目录编译，按[附件规则](https://info.arxiv.org/help/ancillary_files.html)仅打包根层 main.tex 与 anc/ 中必要文件，参考文献内嵌。不要上传项目全集、个人记录、生成 PDF 或日志。上传后作者逐页核对平台生成的 PDF 和元数据再决定提交。**未执行任何对外发布。**
+- 按 [TeX 规则](https://info.arxiv.org/help/submit_tex.html)从干净目录编译，按[附件规则](https://info.arxiv.org/help/ancillary_files.html)仅打包根层 main.tex 与 anc/ 中必要文件，参考文献内嵌。不要上传项目全集、个人记录、生成 PDF 或日志。上传后作者逐页核对平台生成的 PDF 和元数据再决定提交。**arXiv 未投稿；2026-12-29 作者指示后已将本目录推送到公开 GitHub 仓库 https://github.com/SZz-Gx/cost-guides-science （不含 .workbuddy 记忆、LaTeX 构建产物与日志）。**
 
 ## 2026-12-29 交接补充（第 2 条的进展，正文已改）
 
