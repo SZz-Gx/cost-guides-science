@@ -1,0 +1,13 @@
+﻿pair,order,arm,task,date,diagnosis,practice,check,log,score,status,note
+P01,1,A,T01-X,,,,,,,,
+P01,2,B,T01-Y,,,,,,,,
+P02,1,B,T02-X,,,,,,,,
+P02,2,A,T02-Y,,,,,,,,
+P03,1,B,T03-X,,,,,,,,
+P03,2,A,T03-Y,,,,,,,,
+P04,1,A,T04-X,,,,,,,,
+P04,2,B,T04-Y,,,,,,,,
+P05,1,B,T05-X,,,,,,,,
+P05,2,A,T05-Y,,,,,,,,
+P06,1,A,T06-X,,,,,,,,
+P06,2,B,T06-Y,,,,,,,,

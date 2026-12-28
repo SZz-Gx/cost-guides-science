@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz}
+\definecolor{ink}{HTML}{19314B}
+\definecolor{teal}{HTML}{006D6B}
+\definecolor{rust}{HTML}{A13E18}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={From Arithmetic Tensor Geometry to Research Decisions - Resource Bounds and the Value of Sequential Testing}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\dd}{\delta}
+\newcommand{\seq}{V_{\mathrm{seq}}}
+\newcommand{\bat}{V_{\mathrm{batch}}}
+\newcommand{\paperAuthors}{\small Working draft. Authorship pending confirmation.}
+\title{\bfseries\color{ink}From Arithmetic Tensor Geometry\\to Research Decisions\\[5pt]
+\large\mdseries Resource Bounds and the Value of Sequential Testing}
+\author{\paperAuthors}
+\date{}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+A resource bound can rule out a research proposal before a costly trial. We give a finite example based on the two-error inequality of arithmetic tensor geometry and distinguish the resource in that inequality from the cost of checking a requirement. We then study projects that pay off only when every requirement passes. Tests are exact and failures may be arbitrarily dependent. From the break-even price of prepaid test batches we derive a sharp upper bound on optimal sequential net value at every price. One distribution supported on success and single failures attains the entire bound. We give a sharp ratio bound for the two break-even prices and identify the exact range of sequential prices when the optimal batch curve consists of buying all tests or buying none. Even knowing the decision value of every fixed subset can leave this range nontrivial. Two full-support examples with identical subset values lead to opposite testing decisions at the same fee.
+\end{abstract}
+
+\section{When a resource bound changes a decision}
+
+A research team can pursue a shared implementation or retain its existing
+systems. A mathematical lower bound might exclude the implementation under
+a particular resource cap. What should the team pay to check whether that
+cap applies? The resource in the theorem and the effort of checking a
+specification have different units. The link between them is a change
+in the set of viable actions.
+
+We first work out such a screen for a concrete tensor representation.
+We then ask an inverse question. Suppose a team knows how much it would
+gain from buying tests in advance. Which values of sequential testing
+are consistent with this evidence? We give a sharp upper bound at every
+price (Theorem~\ref{thm:env}), a sharp comparison of break-even prices
+(Theorem~\ref{thm:ratio}), and two exact ranges of possible prices
+(Theorem~\ref{thm:interval}). A pair of examples shows why the
+probability of stopping early can matter even when every batch value
+is known.
+
+\subsection{A finite feasibility screen}\label{sec:screen}
+
+Place three points at the vertices of a unit equilateral triangle and
+fix $d=2^{64}$. The target is the unnormalized diagonal tensor
+$Y=\sum_{i=1}^d e_i\otimes e_i\otimes e_i$. A wire is a shared two-point
+index. Its weight is its edge length times the binary logarithm of its
+dimension. Weights add within a product of wires. The proposal seeks a
+decomposition $Y=Z+G_0+L$ with the following specifications.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $Z$ is the sum of at most four products of wires, each acted on by
+linear maps local to the three points. Each product has weight at most $W$.
+\item Entrywise, $Z\in 2^{-1}\mathbb Z$ and $G_0\in 2^{63}\mathbb Z$.
+The Frobenius error satisfies $\|L\|_F/\|Y\|_F\le 1/384$.
+\end{itemize}
+
+\begin{lemma}\label{lem:screen}
+Under the planar two-error bound of \cite[Thm.~1.1]{atg}, no such
+representation exists for $W\le83$. There is an exact representation
+for $W=99+3\log_2 21$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal P$ for the supremum of planar spectral functionals in
+\cite{atg}. The triangle has diameter one and half-perimeter $3/2$.
+Thus $\mathcal P(Y)=96$ and the log of the number of entries is $192$.
+The direct-sum argument in the proof of \cite[Cor.~1.2]{atg} gives
+$\mathcal P(Z)\le W+(3/2)\log_2 4=W+3$. Indeed, the sum is a local
+image of a block direct sum, for which each underlying functional is
+additive before taking its scaled logarithm. Also $Z\ne0$, since otherwise
+each diagonal coordinate of $Y-G_0$ has magnitude at least one.
+
+Put $e=\log_2(1+3\|L\|_F/\|Y\|_F)+1/64$. The last term uses
+$b/(b+q)$ with $b=1$ and $q=63$. The integer comparison
+$129^{64}<2\cdot128^{64}$ gives $0\le e\le1/32$.
+The cited inequality requires
+\[
+ (1-e)(96-\mathcal P(Z))\le 192e+\tfrac32\log_2 3.
+\]
+For $W\le83$ the left side is at least $310/32$, while the right side
+is less than $6+3=9$. This is impossible.
+
+For the other direction, use three $0$-$1$ restrictions. Here $G_r$ is the
+product of three wires of dimension $r$ on the triangle, and triples
+$(p_a,q_a,r_a)\in\{0,\dots,r-1\}^3$ define matrices with
+$A_{a,rp_a+q_a}=B_{a,rp_a+r_a}=C_{a,rq_a+r_a}=1$ and all other entries zero.
+
+(i) For $r=3$ and $a<6$, take the six triples
+$(0,0,0),(1,0,1),(0,1,2),(1,2,2),(2,2,0),(2,1,1)$.
+
+(ii) For $r=7$ and $a<22$, take the twenty-two triples
+\begin{multline*}
+(0,2,0),(0,3,6),(0,6,5),(1,0,6),(1,1,4),(1,4,2),(2,1,5),(2,2,2),(2,3,1),\\
+(3,0,5),(3,2,4),(3,4,3),(3,5,1),(4,0,0),(4,3,4),(4,5,2),(5,1,0),(5,3,3),\\
+(5,6,2),(6,4,0),(6,5,6),(6,6,4).
+\end{multline*}
+
+(iii) For $r=8$ and $a<32$, take the thirty-two triples
+\begin{multline*}
+(0,0,6),(0,1,1),(0,2,7),(0,6,3),(1,2,2),(1,4,1),(1,5,6),(1,6,0),\\
+(2,0,2),(2,3,1),(2,5,7),(2,6,5),(3,0,0),(3,2,5),(3,5,3),(3,7,1),\\
+(4,1,2),(4,3,6),(4,4,7),(4,6,4),(5,3,0),(5,4,5),(5,5,4),(5,7,2),\\
+(6,0,4),(6,1,5),(6,3,3),(6,7,7),(7,1,0),(7,2,4),(7,4,3),(7,7,6).
+\end{multline*}
+
+Direct substitution in each case gives
+$(A\otimes B\otimes C)G_r=\sum_{a<s}e_a^{\otimes3}$ for $(r,s)=(3,6),(7,22),(8,32)$;
+all three identities were checked in integer arithmetic. Since
+$G_{r_1}\otimes G_{r_2}=G_{r_1r_2}$, the $11$-fold Kronecker power of the
+maps in (iii) tensored with the maps in (i) and (ii) maps the product of
+three wires of dimension $R=3\cdot7\cdot8^{11}$ and weight
+$3\log_2R=99+3\log_221$ to $\sum_{a<S}e_a^{\otimes3}$ with
+$S=6\cdot22\cdot32^{11}$; the local spaces have dimension $R^2\ge2^{64}$.
+Four such terms are placed in four disjoint blocks of $[d]$; the fourth is
+truncated by a local projection. Since
+$4S=4\cdot6\cdot22\cdot32^{11}=33\cdot2^{59}\ge2^{64}$, the four terms sum
+to $Y$. Both errors are zero and four terms are used.
+\end{proof}
+
+This calculation uses a finite inequality. It leaves the range
+$84\le W<99+3\log_221$ undetermined. The cap concerns a specified
+representation and placement. It has no intrinsic exchange rate with
+machine time.
+
+A balanced three-wire term with wires of dimension $r$ has weight
+$3\log_2 r$. Its capacity, the largest $s$ for which the diagonal tensor
+$\langle s\rangle$ is a local image of the $r\times r$ matrix multiplication
+tensor, is Strassen's subrank $\mathrm Q(\langle r,r,r\rangle)$ \cite{str87}.
+Its border version equals $\lceil 3r^2/4\rceil$ \cite{kmz}, which bounds
+$\mathrm Q$ from above. The construction above certifies
+$\mathrm Q(\langle 3,3,3\rangle)\ge6$, $\mathrm Q(\langle 7,7,7\rangle)\ge22$ and
+$\mathrm Q(\langle 8,8,8\rangle)\ge32$, and uses Kronecker powers and products
+of all three.
+
+\subsection{A project with costly specifications}\label{sec:lab}
+
+Suppose a contract covers $n$ separate deliverables of the preceding type,
+with no sharing across deliverables. Each hidden cap is either 83 or 113.
+An audit reveals one cap exactly. The contract succeeds if every
+deliverable is feasible. Lemma~\ref{lem:screen} makes this a conjunction
+of observable requirements. Every distribution of failed requirements
+can be realized by assigning the low cap to exactly those requirements.
+If the specifications are already public there is no reason to pay to
+recover them. A cap between the two certified values would require
+additional analysis.
+
+Consider two deliverables $X,Y$. Relative to keeping the existing systems,
+accepting the contract saves 60 machine-minutes on success and loses 120
+otherwise. An audit costs 10 machine-minutes. These payoffs and the laws
+in Table~\ref{tab:worlds} are assumptions for a decision example.
+
+\begin{table}[ht]
+\centering
+\caption{Two joint laws for the caps, in percent. A low cap means failure.}
+\label{tab:worlds}
+\begin{tabular}{lrrrr}
+\toprule
+Law & Both high & Only $X$ low & Only $Y$ low & Both low\\
+\midrule
+L & 25 & 35 & 35 & 5\\
+H & 25 & 55 & 15 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A single failure rules out the contract. Even on the most favorable
+single pass, the unconditional contribution of accepting on that branch
+is $0.25(60)-0.15(120)=-3$. A single test therefore has zero gross
+decision value. Observing both is worth $0.25(60)=15$ before fees.
+Buying one test loses 10 and committing to both loses 5 under either law.
+
+Now buy $X$ first and buy $Y$ only if $X$ passes. The expected test
+counts are $1.6$ and $1.4$ under L and H. The plan earns $15-16=-1$
+and $15-14=1$, respectively. Reversing the order cannot help because
+$X$ is at least as likely to fail as $Y$. It is optimal to skip testing
+under L and start with $X$ under H.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.248cm,font=\small]
+\foreach \y in {0,5,10,15}{
+  \draw[black!13] (0,\y) -- (12,\y);
+  \node[left] at (0,\y) {\y};
+}
+\draw[black!55] (0,15.6) -- (0,0) -- (12.25,0);
+\foreach \x in {0,2,4,6,8,10,12}{
+  \draw[black!55] (\x,0) -- (\x,-.3) node[below] {\x};
+}
+\node[anchor=south west] at (0,15.6) {Optimal net saving (machine-minutes)};
+\node[below] at (6,-1.8) {Fee per test (machine-minutes)};
+\draw[black!70,densely dashed,thick] (0,15)--(7.5,0)--(12,0);
+\draw[rust,thick,dash dot] (0,15)--(9.375,0)--(12,0);
+\draw[teal,very thick] (0,15)--({75/7},0)--(12,0);
+\draw[ink,densely dotted] (10,0)--(10,12);
+\fill[teal] (10,1) circle (2pt);
+\draw[teal] (10,1)--(11,3.5) node[right] {H earns 1};
+\draw[black!70,densely dashed,thick] (9.3,15)--(10.45,15) node[right,black] {Batch, both laws};
+\draw[rust,thick,dash dot] (9.3,13)--(10.45,13) node[right] {Sequential, L};
+\draw[teal,very thick] (9.3,11)--(10.45,11) node[right] {Sequential, H};
+\end{tikzpicture}
+\caption{Break-even fees are $7.5$ for either batch buyer, $75/8$ under
+L with stopping, and $75/7$ under H with stopping. The dotted line marks
+the fee of 10. Each curve includes the option to skip testing.}
+\label{fig:prices}
+\end{figure}
+
+\section{Model and relation to prior work}\label{sec:list}
+
+Krause and Guestrin~\cite{kg} study observation subsets and conditional
+observation plans in graphical models. Bayer-Zubek~\cite{bz} incorporates
+test costs and decision errors into diagnostic policies. Choosing when
+to stop paying for information also arises in metareasoning~\cite{hay,callaway}.
+Here we vary the joint law consistent with a batch summary. For each law
+we evaluate a decision maker who knows that law. Optimizing one policy
+against an unknown law would be a different objective.
+
+Series-system testing has a classical ordering rule under independence,
+reviewed by Agnetis et al.~\cite[Sec.~2]{ag}. We allow dependence and
+permit a terminal decision without resolving every requirement. In
+stochastic Boolean function evaluation, a fixed permutation with stopping
+once the answer is determined can be called non-adaptive~\cite[p.~1]{hl}.
+Our batch buyer pays for every selected test. A fixed order with early
+stopping suffices for the sequential optimum here. The price difference
+measures the option to stop paying.
+
+\paragraph{Assumptions.}
+Let $N=\{1,\ldots,n\}$, $n\ge 2$. A random set $F\subseteq N$ records
+the failed requirements. Test $i$ reveals whether $i\in F$, without
+error or side effects. The safe action pays zero. Acceptance pays $a>0$
+when $F=\varnothing$ and $-1$ otherwise. Thus the unit of account is
+the loss on a false acceptance. Put
+\[
+ p=\PP(F=\varnothing),\qquad g=pa,\qquad \dd=1-p-g .
+\]
+Assume $0<p<1$ and $0<g\le 1-p$, so that declining is optimal without
+information. Each performed test costs $c\ge0$ in these units. The
+objective is expected payoff minus fees. There is no discounting,
+parallel saving on fees, or external benefit from testing.
+Section~\ref{sec:lab} has $p=1/4$, $a=1/2$, $g=1/8$, and $c=1/12$.
+
+For a tested set $S$, let $X(S)=\PP(F\cap S\ne\varnothing)$ be the
+probability of detecting a failure. Write $[z]_+=\max(0,z)$. After a
+failure, declining is optimal. On the all-pass branch the unconditional
+contribution from accepting is $g-(1-p-X(S))$. Thus the gross decision
+value of observing $S$ is
+\begin{equation}\label{eq:gross}
+ G(S)=\pos{X(S)-\dd},\qquad G(\varnothing)=0,\qquad G(N)=g .
+\end{equation}
+This excludes fees but includes the option to decline. Clipping at zero
+hides part of the failure probability.
+
+For an ordered list $L$ of $k$ distinct tests let $S_j$ contain the
+first $j$ entries and $S_0=\varnothing$. Define
+\[
+ D(L)=\sum_{j=0}^{k-1}(1-X(S_j)).
+\]
+This is the expected number of tests when stopping at the first failure
+or at the end of the list. An empty list costs zero.
+
+\begin{lemma}\label{lem:list}
+The optimal net values of a prepaid batch and a sequential policy are
+\[
+ \bat(c)=\max_{S\subseteq N}\{G(S)-c|S|\},\qquad
+ \seq(c)=\max_L\{G(S_k)-cD(L)\}.
+\]
+\end{lemma}
+\begin{proof}
+Conditioning on all the random choices of a policy gives an average
+of deterministic policy values. Repeated exact tests can be removed
+because their answers are known. After a failure, all future terminal
+payoffs are nonpositive, so immediate rejection weakly improves the
+policy. Only the all-pass history remains at each depth. Following it
+gives a list. Its $(j+1)$st fee is paid precisely when $S_j$ reveals no
+failure. The terminal decision gives~\eqref{eq:gross}. Conversely each
+list is feasible. The batch expression charges every fee upfront.
+\end{proof}
+
+Define the break-even prices
+\begin{equation}\label{eq:prices}
+ \tau=\max_{S\ne\varnothing}\frac{G(S)}{|S|},\qquad
+ \sigma=\max_{L\ne\varnothing}\frac{G(S_k)}{D(L)} .
+\end{equation}
+Each net value is strictly positive exactly below its price. At equality,
+skipping all tests is optimal. We have $g/n\le\tau\le g$ and
+$\sigma\ge\tau$ since $D(L)\le k$.
+
+\section{A sharp envelope from the batch price}
+
+\begin{lemma}[First failure]\label{lem:compress}
+Fix an order of all $n$ tests. Any law can be replaced by a law
+supported on success and at most $n$ single failures, preserving $p$
+and all prefix coverages $X(S_j)$ while weakly decreasing $X(S)$ for
+every other set $S$.
+\end{lemma}
+\begin{proof}
+Leave success unchanged. Move a nonempty failure set to the singleton
+consisting of its first failed test in the order. A prefix detects the
+original set exactly when it detects this singleton. Any other set
+detecting the singleton also detected the original failure.
+\end{proof}
+
+Equivalently, the masses are the successive increments of a coverage
+function along a chain. This is the greedy construction for a submodular
+base polyhedron~\cite[Prop.~3.2]{bach}. For upper constraints on $G(S)$
+we can extend any candidate list to an order and use
+Lemma~\ref{lem:compress} without harming that list. Exact positive
+equalities for other sets need not be preserved.
+
+\begin{theorem}\label{thm:env}
+Fix $p,g$ and $g/n\le t\le g$. Write $h_j=\min(g,jt)$ and
+$D_k=1+\sum_{j=1}^{k-1}(p+g-h_j)$ for $k\ge1$. Among laws with
+$\tau\le t$, the largest possible $\seq(c)$ is
+\[
+ \max\{0,\max_{1\le k\le n}(h_k-cD_k)\}.
+\]
+A single law with $\tau=t$ attains the bound for every $c\ge0$.
+\end{theorem}
+\begin{proof}
+For each nonempty prefix, $X(S_j)\le\dd+h_j$ by the price constraint
+and $X(S_j)\le1-p$. Hence $G(S_k)\le h_k$ and $D(L)\ge D_k$.
+Place mass $p$ on success, $\dd+t$ on failure of test 1 alone and
+$h_j-h_{j-1}$ on failure of test $j$ alone for $2\le j\le n$.
+The masses sum to one since $h_n=g$. Each test accounts for at most
+$t$ apart from the single extra amount $\dd$, so $X(S)\le\dd+t|S|$
+for every subset. Test 1 attains the batch price $t$. Every prefix in
+index order realizes both bounds at once.
+\end{proof}
+
+\begin{theorem}\label{thm:ratio}
+The following sharp inequality holds for every joint law in the model.
+\[
+ \frac{\sigma}{\tau}\le\frac{n}{1+(n-1)(p+g/2)} .
+\]
+\end{theorem}
+\begin{proof}
+Use $t=\tau$ and set $r_j=g-h_j$. Since $0\le r_j-r_{j+1}\le t$,
+summing $r_j^2-r_{j+1}^2\le t(r_j+r_{j+1})$ from 0 to $k-1$ gives
+\[
+ 2t\sum_{j=1}^{k-1}r_j\ge(g+r_k)(h_k-t)\ge g(h_k-t).
+\]
+With $u=p+g/2\le1$ and $h_k\le kt$, this yields
+$tD_k\ge t+(h_k-t)u\ge h_k(1+(n-1)u)/n$, using $h_k\le nt$
+in the last step. Apply the prefix bounds above. When $t=g/n$, the
+constructed full list has $D_n=1+(n-1)u$ and gross gain $g$, giving
+equality.
+\end{proof}
+
+\section{What can be inferred from fixed decisions?}
+
+\begin{theorem}\label{thm:interval}
+At fixed $p,g$, suppose $\bat(c)=[g-nc]_+$ for all $c\ge0$.
+The set of possible sequential break-even prices is exactly
+\[
+ \left[\frac{g}{1+(n-1)(1+p)/2},\
+       \frac{g}{1+(n-1)(p+g/2)}\right].
+\]
+If in addition every proper subset has zero gross value, feasibility
+requires $ng\le1-p$. Under this condition the left endpoint is unchanged
+and the right endpoint becomes $g/[1+(n-1)(p+ng/2)]$.
+\end{theorem}
+\begin{proof}
+The curve condition is equivalent to $\tau=g/n$. Indeed, at this price
+every $k$-set earns at most $kg/n$ gross. Its net value lies below the
+better of buying everything and doing nothing at every price. The
+converse follows from the break-even definition. The first upper bound
+now follows from Theorem~\ref{thm:ratio}.
+
+Run a full order and its reverse, each stopping at the first failure.
+In any failure state their test counts sum to at most $n+1$, by comparing
+the first and last failed positions. On success they sum to $2n$.
+One order therefore costs at most $1+(n-1)(1+p)/2$ tests in expectation
+and earns $g$ gross. This gives the common lower bound.
+
+If every proper subset has zero gross value, omitting test $i$ leaves
+at least $g$ probability of failure undetected. Only the singleton
+failure $\{i\}$ can account for it. Summing gives $ng\le1-p$.
+After a prefix of length $j<n$, the probability of reaching the next
+test is at least $p+(n-j)g$. The first test is certain. Summing the
+remaining bounds over $j=1,\ldots,n-1$ gives the second upper bound
+because only full lists can earn positive gross value.
+
+For attainment place mass $p$ on success. Put $s=(1-p-\eta)/n$,
+give the first singleton failure mass $s+\eta$ and all others mass $s$.
+Take $0\le\eta\le\dd$ in the first case and $0\le\eta\le1-p-ng$
+in the second. Every $k$-set covers at most $\eta+ks$, hence earns at
+most $kg/n$ since $\eta\le\dd$. In the second case $s\ge g$ so every
+proper set earns zero. With test 1 first, each prefix has maximal
+coverage. Its expected test count per selected item is
+\[
+ \frac{D(L)}k=1-\eta+\frac{\eta}k-\frac{(k-1)s}{2},
+\]
+which decreases weakly with $k$. The full list therefore maximizes
+gross gain per expected test. Its count is $1+(n-1)(1+p-\eta)/2$.
+Varying $\eta$ continuously gives both claimed intervals.
+\end{proof}
+
+For Table~\ref{tab:worlds}, the second interval in machine-minutes is
+$[120/13,120/11]$. A fee of 10 lies strictly inside it. The two laws
+illustrate opposite decisions in the interior, without requiring any
+zero-probability outcomes.
+
+\section{Checks and limits}
+
+The companion script \texttt{check.py} enumerates integer mass vectors
+of total $W$ for $(n,W)=(2,8),(3,6),(4,4)$ with positive success
+mass and at least one failure. For each it takes $Wg$ from one through
+the total failure mass. Across 6,390 instances, a decision tree recursion
+that keeps both branches and both terminal actions agrees with list
+enumeration at $0,\tau,(\tau+\sigma)/2,\sigma$ (25,560 comparisons,
+counting ties). Another 276 comparisons check the extremal construction
+for $2\le n\le7$. These finite checks use rational arithmetic.
+
+Lean 4.24.0 companion files check the finite arithmetic, star coefficients,
+the four-block identity at weight 124, the $0$-$1$ restrictions at $r=3,7,8$
+and their power comparisons, failure pruning and compression,
+rational prefix bounds,
+extremal masses, the ratio inequality, and key steps of both interval
+arguments. The imported spectral result, real logarithms, and the full
+passage from probability laws to those lemmas remain mathematical
+arguments in the text. The constructed example gives no estimate of
+real research productivity. Noisy tests, benefits of failed trials,
+and benefits shared across projects can invalidate the reduction to
+a single all-pass path.
+
+\paragraph{Use of generative AI.}
+OpenAI ChatGPT (Codex) assisted with the mathematical arguments,
+literature search, drafting, code and Lean proofs.
+
+\begin{thebibliography}{9}
+\bibitem{atg} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}. OpenAI Math Release preprint, December 11, 2026 edition.
+\bibitem{kg} A. Krause and C. Guestrin. \href{https://doi.org/10.1613/jair.2737}{Optimal value of information in graphical models}. JAIR 35, 557--591, 2009.
+\bibitem{bz} V. Bayer-Zubek. \href{https://arxiv.org/abs/1207.4176}{Learning diagnostic policies from examples by systematic search}. UAI, 2004.
+\bibitem{hay} N. Hay, S. Russell, D. Tolpin and S. E. Shimony. \href{https://arxiv.org/abs/1207.5879}{Selecting computations: Theory and applications}. UAI, 2012.
+\bibitem{callaway} F. Callaway, S. Gul, P. M. Krueger, T. L. Griffiths and F. Lieder. \href{https://arxiv.org/abs/1711.06892}{Learning to select computations}. UAI, 2018.
+\bibitem{ag} A. Agnetis, B. Hermans, R. Leus and S. Rostami. \href{https://arxiv.org/abs/2101.05473}{Time-critical testing and search problems}. arXiv:2101.05473, 2021.
+\bibitem{hl} L. Hellerstein, D. Kletenik, N. Liu and R. T. Witter. \href{https://arxiv.org/abs/2208.03810}{Adaptivity gaps for the stochastic Boolean function evaluation problem}. arXiv:2208.03810, 2022.
+\bibitem{bach} F. Bach. \href{https://arxiv.org/abs/1111.6453}{Learning with submodular functions: A convex optimization perspective}. arXiv:1111.6453.
+\bibitem{str87} V. Strassen. \href{https://doi.org/10.1515/crll.1987.375-376.406}{Relative bilinear complexity and matrix multiplication}. J. Reine Angew. Math. 375/376, 406--443, 1987.
+\bibitem{kmz} S. Kopparty, G. Moshkovitz and J. Zuiddam. \href{https://arxiv.org/abs/2002.09472}{Geometric rank of tensors and subrank of matrix multiplication}. Discrete Analysis 2023, Article 1.
+\end{thebibliography}
+\end{document}
